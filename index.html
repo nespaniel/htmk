@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчет площади треугольника по формуле Герона</title>
+    <style>
+        /* Общие стили для тела страницы */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        /* Стили для основного контейнера содержимого */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        /* Стили для заголовка */
+        h1 {
+            color: #0056b3;
+            text-align: center;
+        }
+        /* Стили для формы */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Расстояние между элементами формы */
+        }
+        label {
+            font-weight: bold;
+        }
+        /* Стили для полей ввода */
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            width: calc(100% - 22px); /* Чтобы поле занимало всю ширину контейнера с учетом padding и border */
+        }
+        /* Стили для кнопки отправки */
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease; /* Плавный переход цвета при наведении */
+        }
+        button:hover {
+            background-color: #0056b3; /* Цвет кнопки при наведении */
+        }
+        /* Стили для отображения flash-сообщений */
+        .flash-message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .flash-message.error {
+            background-color: #f8d7da; /* Светло-красный фон для ошибок */
+            color: #dc3545; /* Красный текст для ошибок */
+        }
+        .flash-message.success {
+            background-color: #d4edda; /* Светло-зеленый фон для успешных сообщений */
+            color: #28a745; /* Зеленый текст для успешных сообщений */
+        }
+        /* Стили для информационного блока с формулой */
+        .formula-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff; /* Декоративная полоса слева */
+            border-radius: 4px;
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .formula-info p {
+            margin-bottom: 5px;
+        }
+        .formula-info .math {
+            font-style: italic;
+            font-family: serif; /* Для лучшего отображения математических символов */
+            font-size: 1.1em;
+            display: block; /* Каждая формула на новой строке */
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Расчет площади треугольника по формуле Герона</h1>
+
+        <div class="formula-info">
+            <p><strong>Формула Герона</strong> позволяет вычислить площадь треугольника, зная длины всех его сторон. Она выглядит так:</p>
+            <p class="math">S = &radic;(s(s - a)(s - b)(s - c))</p>
+            <p>где <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> — длины сторон треугольника, а <span class="math">s</span> — его полупериметр, который вычисляется по формуле:</p>
+            <p class="math">s = (a + b + c) / 2</p>
+            <p>Важно помнить, что для существования треугольника сумма длин любых двух его сторон должна быть больше длины третьей стороны.</p>
+        </div>
+
+        <!-- Блок для отображения flash-сообщений из Flask -->
+        <!-- get_flashed_messages(with_categories=true) возвращает список кортежей (категория, сообщение) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <!-- Сообщение выводится в div, класс которого зависит от категории (error/success) -->
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/">
+            <div>
+                <label for="side_a">Сторона A:</label>
+                <!-- type="text" позволяет вводить числа. required делает поле обязательным. -->
+                <!-- value="{{ a if a else '' }}" сохраняет введенное значение после отправки формы -->
+                <input type="text" id="side_a" name="side_a" value="{{ a if a else '' }}" required>
+            </div>
+            <div>
+                <label for="side_b">Сторона B:</label>
+                <input type="text" id="side_b" name="side_b" value="{{ b if b else '' }}" required>
+            </div>
+            <div>
+                <label for="side_c">Сторона C:</label>
+                <input type="text" id="side_c" name="side_c" value="{{ c if c else '' }}" required>
+            </div>
+            <button type="submit">Рассчитать площадь</button>
+        </form>
+    </div>
+</body>
+</html>
